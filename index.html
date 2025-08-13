@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova Solutions - Company Profile</title>
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .ebook-container {
+            width: 800px;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .ebook-page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: none;
+            opacity: 0;
+            transform: rotateY(-90deg);
+            transition: all 0.8s ease;
+            background: white;
+            overflow-y: auto;
+        }
+
+        .ebook-page.active {
+            display: block;
+            opacity: 1;
+            transform: rotateY(0deg);
+        }
+
+        .ebook-page.prev {
+            transform: rotateY(90deg);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            font-size: 1.2em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .content-section {
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .content-section h3 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .contact-info h3 {
+            color: white;
+            border: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .page-counter {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            color: #666;
+            font-weight: 500;
+            z-index: 100;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .cover-title {
+            font-size: 3em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .cover-subtitle {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+    </style>
+    <div class="ebook-container">
+        <!-- Page 1: Cover -->
+        <div class="ebook-page active cover-page">
+            <div class="logo">TN</div>
+            <h1 class="cover-title">TechNova Solutions</h1>
+            <p class="cover-subtitle">Innovating Tomorrow's Technology Today</p>
+            <div style="margin-top: 50px; color: #888; font-size: 1.1em;">
+                Company Profile 2025
+            </div>
+        </div>
+
+        <!-- Page 2: About Us -->
+        <div class="ebook-page">
+            <div class="page-header">
+                <h2 class="page-title">About TechNova Solutions</h2>
+                <p class="page-subtitle">Leading the Digital Transformation</p>
+            </div>
+
+            <div class="content-section">
+                <h3>Our Story</h3>
+                <p>Founded in 2018, TechNova Solutions has emerged as a premier technology consulting firm specializing
+                    in digital transformation, cloud solutions, and artificial intelligence. We bridge the gap between
+                    traditional business operations and cutting-edge technology, helping organizations thrive in the
+                    digital age.</p>
+            </div>
+
+            <div class="content-section">
+                <h3>Mission Statement</h3>
+                <p>To empower businesses through innovative technology solutions that drive growth, efficiency, and
+                    competitive advantage while maintaining the highest standards of quality and customer satisfaction.
+                </p>
+            </div>
+
+            <div class="content-section">
+                <h3>Vision</h3>
+                <p>To be the global leader in technology consulting, recognized for our expertise, innovation, and
+                    commitment to client success in an increasingly connected world.</p>
+            </div>
+        </div>
+
+        <!-- Page 3: Company Statistics -->
+        <div class="ebook-page">
+            <div class="page-header">
+                <h2 class="page-title">Company at a Glance</h2>
+                <p class="page-subtitle">Our Growth & Impact</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">500+</span>
+                    <span>Projects Completed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">150+</span>
+                    <span>Happy Clients</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">75</span>
+                    <span>Team Members</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">25</span>
+                    <span>Countries Served</span>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Core Values</h3>
+                <p><strong>Innovation:</strong> We continuously seek new and better ways to solve complex challenges.
+                </p>
+                <p><strong>Excellence:</strong> We deliver exceptional quality in every project we undertake.</p>
+                <p><strong>Integrity:</strong> We conduct business with honesty, transparency, and ethical practices.
+                </p>
+                <p><strong>Collaboration:</strong> We believe in the power of teamwork and partnerships.</p>
+            </div>
+        </div>
+
+        <!-- Page 4: Services -->
+        <div class="ebook-page">
+            <div class="page-header">
+                <h2 class="page-title">Our Services</h2>
+                <p class="page-subtitle">Comprehensive Technology Solutions</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Cloud Migration</h4>
+                    <p>Seamless transition to cloud infrastructure with AWS, Azure, and Google Cloud platforms.</p>
+                </div>
+                <div class="service-card">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">AI & Machine Learning</h4>
+                    <p>Custom AI solutions and ML models to automate processes and gain insights.</p>
+                </div>
+                <div class="service-card">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Web Development</h4>
+                    <p>Modern, responsive web applications using latest frameworks and technologies.</p>
+                </div>
+                <div class="service-card">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Mobile Apps</h4>
+                    <p>Native and cross-platform mobile applications for iOS and Android.</p>
+                </div>
+                <div class="service-card">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Cybersecurity</h4>
+                    <p>Comprehensive security audits and implementation of robust security measures.</p>
+                </div>
+                <div class="service-card">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Data Analytics</h4>
+                    <p>Transform raw data into actionable insights with advanced analytics tools.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Team -->
+        <div class="ebook-page">
+            <div class="page-header">
+                <h2 class="page-title">Leadership Team</h2>
+                <p class="page-subtitle">Meet Our Experts</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">JS</div>
+                    <h4>John Smith</h4>
+                    <p style="color: #667eea; font-weight: 600;">CEO & Founder</p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">15+ years in tech leadership</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">MJ</div>
+                    <h4>Maria Johnson</h4>
+                    <p style="color: #667eea; font-weight: 600;">CTO</p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">Cloud architecture expert</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">DL</div>
+                    <h4>David Lee</h4>
+                    <p style="color: #667eea; font-weight: 600;">Head of AI</p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">PhD in Machine Learning</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">SP</div>
+                    <h4>Sarah Parker</h4>
+                    <p style="color: #667eea; font-weight: 600;">VP Operations</p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">Project management expert</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">RT</div>
+                    <h4>Robert Taylor</h4>
+                    <p style="color: #667eea; font-weight: 600;">Security Director</p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">Cybersecurity specialist</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">LW</div>
+                    <h4>Lisa Wang</h4>
+                    <p style="color: #667eea; font-weight: 600;">Head of Design</p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">UX/UI design leader</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 6: Contact -->
+        <div class="ebook-page">
+            <div class="page-header">
+                <h2 class="page-title">Get In Touch</h2>
+                <p class="page-subtitle">Let's Start Your Digital Journey</p>
+            </div>
+
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><strong>Address:</strong> 123 Tech Boulevard, Silicon Valley, CA 94025</p>
+                <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                <p><strong>Email:</strong> hello@technova-solutions.com</p>
+                <p><strong>Website:</strong> www.technova-solutions.com</p>
+            </div>
+
+            <div class="content-section">
+                <h3>Office Hours</h3>
+                <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM PST</p>
+                <p><strong>Saturday:</strong> 10:00 AM - 4:00 PM PST</p>
+                <p><strong>Sunday:</strong> Closed</p>
+            </div>
+
+            <div class="content-section">
+                <h3>Follow Us</h3>
+                <p>Stay connected with us on social media for the latest updates, tech insights, and company news.</p>
+                <p><strong>LinkedIn:</strong> /company/technova-solutions</p>
+                <p><strong>Twitter:</strong> @TechNovaSolutions</p>
+                <p><strong>GitHub:</strong> /technova-solutions</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+        </div>
+
+        <div class="page-counter">
+            <span id="currentPage">1</span> / <span id="totalPages">6</span>
+        </div>
+    </div>
+
+    <script>
+        let currentPageIndex = 0;
+        const pages = document.querySelectorAll('.ebook-page');
+        const totalPages = pages.length;
+
+        document.getElementById('totalPages').textContent = totalPages;
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const currentPageSpan = document.getElementById('currentPage');
+
+            prevBtn.disabled = currentPageIndex === 0;
+            nextBtn.disabled = currentPageIndex === totalPages - 1;
+            currentPageSpan.textContent = currentPageIndex + 1;
+        }
+
+        function changePage(direction) {
+            const currentPage = pages[currentPageIndex];
+            currentPage.classList.remove('active');
+
+            if (direction > 0) {
+                currentPage.classList.add('prev');
+            }
+
+            setTimeout(() => {
+                currentPage.style.display = 'none';
+                currentPage.classList.remove('prev');
+
+                currentPageIndex += direction;
+
+                if (currentPageIndex < 0) currentPageIndex = 0;
+                if (currentPageIndex >= totalPages) currentPageIndex = totalPages - 1;
+
+                const newPage = pages[currentPageIndex];
+                newPage.style.display = 'block';
+
+                setTimeout(() => {
+                    newPage.classList.add('active');
+                }, 50);
+
+                updateNavigation();
+            }, 400);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') changePage(-1);
+            if (e.key === 'ArrowRight') changePage(1);
+        });
+
+        // Initialize
+        updateNavigation();
+    </script>
+</body>
+
+</html>
